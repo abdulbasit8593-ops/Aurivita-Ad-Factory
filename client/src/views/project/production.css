@@ -1,0 +1,198 @@
+/* Production and Review tabs (views/project): layout and the few pieces styles.css does not have.
+   Colour only through its tokens: mustard = act now / current, teal = done, crimson = the product, red = failed.
+   The quote is set like a production top sheet (line items that add up to the total), the stages like a call
+   sheet, and a cut is drawn to scale with its clips, product marks and note pins. */
+
+.pr-list { list-style: none; margin: 0; padding: 0; }
+.pr-lead { font-size: 16px; color: var(--text); max-width: var(--measure); }
+.pr-help { font-size: 13px; color: var(--text-3); max-width: var(--measure); }
+.pr-stale { font-size: 13px; color: var(--danger); margin-bottom: 14px; }
+
+/* ---------------------------------------------------------------- production layout */
+.pr {
+  display: grid; grid-template-columns: 264px minmax(0, 1fr);
+  grid-template-areas: 'stages state' 'stages details';
+  gap: 44px 48px; align-items: start;
+}
+.pr-state { grid-area: state; min-width: 0; }
+.pr-details { grid-area: details; min-width: 0; }
+.pr-stages { grid-area: stages; position: sticky; top: 18px; max-height: calc(100vh - 36px); overflow-y: auto; padding-right: 6px; }
+
+/* what happens next */
+.pr-next { display: grid; gap: 14px; }
+.pr-next-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; }
+.pr-next-title { font-stretch: 74%; font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: 0.005em; }
+.pr-next .page-facts { margin-top: 0; }
+.pr-problems { --gap: 8px; }
+.pr-preview-player { max-width: 260px; margin-bottom: 8px; }
+.pr-files { display: grid; gap: 6px; }
+.pr-files li + li { margin-top: 4px; }
+.pr-sub { font-size: 15px; font-weight: 650; }
+
+/* the quote as a production top sheet */
+.pr-approve { display: grid; gap: 16px; padding: 22px 24px 20px; }
+.pr-sheet { margin: 0; }
+.pr-sheet-row {
+  display: grid; grid-template-columns: minmax(118px, 170px) minmax(0, 1fr) max-content;
+  gap: 2px 20px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--line);
+}
+.pr-sheet-row:first-child { border-top: 0; padding-top: 2px; }
+.pr-sheet dt { font-weight: 600; font-size: 15px; }
+.pr-sheet dd { margin: 0; }
+.pr-sheet-how { color: var(--text-2); font-size: 14px; }
+.pr-sheet-usd { text-align: right; font-size: 16px; font-variant-numeric: tabular-nums; }
+.pr-sheet-row.is-total { border-top: 2px solid var(--line-strong); padding-top: 14px; align-items: center; }
+.pr-sheet-row.is-total dt { font-stretch: 78%; font-weight: 750; font-size: 22px; }
+.pr-sheet-row.is-total .pr-sheet-usd { font-stretch: 70%; font-weight: 800; font-size: 46px; line-height: 0.95; letter-spacing: 0.005em; }
+.pr-sheet-notes { display: grid; gap: 4px; }
+.pr-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.pr-controls > .cluster { margin-left: auto; }
+.pr-confirm { --gap: 10px; }
+.pr-keynote { font-size: 14px; max-width: var(--measure); }
+
+/* the stages */
+.pr-stages .section-title { font-size: 22px; }
+.pr-stages-note { margin: 6px 0 12px; }
+.pr-steps .step { grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 12px 8px 12px 10px; }
+.pr-steps .step::before { font-size: 24px; }
+.pr-steps .step.is-done::before { color: var(--text-2); }
+.pr-steps .step.is-failed::before { color: var(--danger); }
+.pr-steps .step.is-current { background: var(--raised); border-radius: 8px; }
+.pr-steps .step.is-current::before { color: var(--text); }
+.pr-steps .step.is-current.is-failed { background: var(--danger-soft); box-shadow: inset 2px 0 0 var(--danger); }
+.pr-steps .step.is-current.is-failed::before { color: var(--danger); }
+.pr-step-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.pr-steps .step-title { font-size: 15px; }
+.pr-steps .step-body { font-size: 13px; margin-top: 3px; }
+/* each stage opens the place that shows its work (2026-12-15, the user: "make the stages ... a nav link") */
+.pr-steps .step.is-link { cursor: pointer; border-radius: 8px; }
+.pr-steps .step.is-link:hover { background: var(--raised); }
+.pr-stage-go { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.pr-stage-go:hover .step-title, .pr-stage-go:focus-visible .step-title { text-decoration: underline; text-decoration-color: var(--mustard); text-underline-offset: 3px; }
+.pr-step-text { display: block; }
+.pr-steps .step-body { display: block; }
+.pr .section, #pr-files { scroll-margin-top: 86px; }
+
+/* clips, stills and voices: one item per row */
+/* big pictures, each in its own column so nothing lies over the words (2026-12-15, the user: "we want big images
+   but not these overlapping ones"; the 128 px thumb used to sit in a 96 px column and covered the first letters) */
+.pr-clip.has-video { grid-template-columns: 260px minmax(0, 1fr); }
+.pr-clip-player { max-width: 260px; }
+.pr-row-body { --gap: 10px; min-width: 0; }
+.pr-summary { color: var(--text-2); font-size: 15px; max-width: var(--measure); }
+.pr-refs { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.pr-refs .ref > span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pr-qc { display: grid; gap: 6px; font-size: 14px; max-width: var(--measure); }
+.pr-issues { display: grid; gap: 5px; }
+.pr-issues li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; color: var(--text-2); }
+.pr-spoken { font-family: var(--font-script); color: var(--text); }
+.pr-prompt { background: var(--well); border-radius: var(--r-media); padding: 12px 14px; max-height: 440px; overflow: auto; margin-bottom: 8px; }
+.pr-still { grid-template-columns: 260px minmax(0, 1fr); }
+.pr-still > a { display: block; border-radius: var(--r-media); min-width: 0; }
+.pr-still .thumb { width: 100%; }
+.pr-voice { grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); align-items: center; }
+.pr-voice audio { width: 100%; max-width: 440px; height: 36px; }
+
+/* spend and activity */
+.pr-ledger { max-height: 420px; overflow-y: auto; border-top: 1px solid var(--line); font-size: 14px; }
+.pr-ledger li { display: grid; grid-template-columns: 128px minmax(0, 1fr) minmax(0, 150px) 72px; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.pr-ledger time { color: var(--text-3); font-size: 13px; }
+.pr-ledger .num { text-align: right; }
+.pr-log { max-height: 420px; }
+.pr-log .log-row { grid-template-columns: 94px minmax(0, 1fr); }
+
+/* ---------------------------------------------------------------- review */
+.rv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 22px; }
+.rv-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; min-width: 0; }
+.rv-pick .seg { max-width: 100%; overflow-x: auto; }
+.rv-pick .select { width: auto; padding: 6px 10px; font-size: 14px; }
+.rv-cut { font-stretch: 78%; font-weight: 750; font-size: 24px; }
+.rv-bar > .page-actions { margin-left: auto; }
+
+.rv-stage {
+  display: grid; grid-template-columns: minmax(240px, 380px) minmax(0, 1fr);
+  grid-template-areas: 'player side' 'timeline timeline';
+  gap: 26px 40px; align-items: start;
+}
+.rv-player { grid-area: player; }
+.rv-player-missing { display: grid; place-items: center; padding: 20px; text-align: center; font-size: 14px; color: var(--text-3); }
+.rv-timeline { grid-area: timeline; min-width: 0; }
+.rv-side { grid-area: side; display: flex; flex-direction: column; gap: 16px; min-width: 0; max-height: 676px; }
+.rv-pos { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+.rv-pos-t { font-stretch: 70%; font-weight: 800; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.rv-pos-seg { display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: 15px; color: var(--text-2); }
+.rv-why { font-size: 14px; color: var(--text-2); max-width: var(--measure); }
+.rv-why .btn { margin-top: 10px; }
+.rv-form { --gap: 10px; }
+.rv-notes-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding-top: 4px; }
+.rv-notes-head .section-title { font-size: 21px; }
+.rv-notes { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.rv-note { grid-template-columns: 56px minmax(0, 1fr); gap: 14px; padding: 14px 6px 14px 0; }
+.rv-time {
+  appearance: none; background: none; border: 0; padding: 0; cursor: pointer;
+  font-size: 15px; font-weight: 650; color: var(--text);
+  text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px;
+}
+.rv-time:hover { text-decoration-color: var(--mustard); }
+.rv-whole { display: block; font-size: 13px; line-height: 1.3; color: var(--text-2); padding-top: 2px; }
+.rv-note-main { min-width: 0; }
+.rv-note-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-size: 13px; color: var(--text-2); }
+.rv-note-text { margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rv-note.is-done .rv-note-text { color: var(--text-2); }
+.rv-note-sub { margin-top: 4px; font-size: 13px; color: var(--text-3); }
+.rv-note-sub.is-retry { color: var(--text-2); }
+.rv-note-actions { display: flex; flex-wrap: wrap; gap: 2px; margin: 8px 0 0 -10px; }
+.rv-note-edit { --gap: 8px; margin-top: 8px; }
+
+/* the cut drawn to scale */
+.rv-strip { padding-top: 14px; gap: 8px; }
+.rv-track { position: relative; height: 34px; }
+.rv-track .strip-seg { position: absolute; top: 0; bottom: 0; color: var(--mustard-ink); text-align: left; }
+.rv-track .strip-seg.is-now { opacity: 1; }
+.rv-track .strip-seg.is-now::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 3px; border-radius: 2px; background: var(--text); }
+.rv-seg-title { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 6px; font-size: 11px; font-weight: 650; line-height: 34px; }
+.rv-playhead { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--text); pointer-events: none; z-index: 2; }
+.rv-pins { position: relative; height: 22px; }
+.rv-pin { position: absolute; top: 4px; width: 14px; height: 14px; margin-left: -7px; padding: 0; border: 0; border-radius: 50%; background: var(--mustard); box-shadow: 0 0 0 2px var(--stage); cursor: pointer; }
+.rv-pin.is-done { background: var(--teal); }
+.rv-pin:hover { transform: scale(1.18); }
+.rv-legend { margin: 8px 0 0 104px; }
+.rv-legend .gel { margin-right: 8px; }
+
+/* changes from the notes */
+.rv-plan { --gap: 16px; }
+.rv-plan-item { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 14px 0; }
+.rv-direction { border-left: 2px solid var(--line-strong); padding: 2px 0 2px 12px; font-size: 14px; color: var(--text-2); max-width: var(--measure); }
+.rv-plan-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.rv-plan-cost { font-size: 14px; color: var(--text-2); max-width: var(--measure); }
+.rv-fixing { display: grid; gap: 6px; max-width: var(--measure); }
+
+/* ---------------------------------------------------------------- narrower screens */
+@media (max-width: 1180px) {
+  .pr { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'state' 'stages' 'details'; gap: 40px; }
+  .pr-stages { position: static; max-height: none; overflow: visible; padding-right: 0; }
+}
+@media (max-width: 1000px) {
+  .rv-stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'player' 'timeline' 'side'; }
+  .rv-player { justify-self: center; }
+  .rv-side { max-height: none; }
+  .rv-notes { overflow: visible; }
+}
+@media (max-width: 860px) {
+  .rv-legend { margin-left: 68px; }
+}
+@media (max-width: 720px) {
+  .pr-sheet-row { grid-template-columns: minmax(0, 1fr) max-content; }
+  .pr-sheet dt { grid-column: 1; grid-row: 1; }
+  .pr-sheet-usd { grid-column: 2; grid-row: 1; }
+  .pr-sheet-how { grid-column: 1 / -1; grid-row: 2; }
+  .pr-controls > .cluster { margin-left: 0; }
+  .pr-clip.has-video { grid-template-columns: minmax(0, 1fr); }
+  .pr-clip-player { max-width: 240px; }
+  .pr-still { grid-template-columns: minmax(0, 1fr); }
+  .pr-still > a, .pr-still > .thumb { max-width: 240px; }
+  .pr-voice { grid-template-columns: minmax(0, 1fr); }
+  .pr-ledger li { grid-template-columns: minmax(0, 1fr) 72px; gap: 2px 14px; }
+  .pr-ledger time { grid-column: 1 / -1; }
+  .pr-ledger .faint { display: none; }
+}

@@ -1,0 +1,23 @@
+{
+ "about": "Warehouse fight floor (still set_warehouse_floor): long hall, two rows of steel pillars, bulbs strung down the middle on a cable, worn chalk-white circle on the concrete. Circle centre (0, 4), r 2.4.",
+ "pieces": [
+  {"type": "box", "name": "floor", "size": [16, 50, 0.1], "loc": [0, 15, -0.05], "color": "#575049"},
+  {"type": "disc", "name": "circle", "r": 2.4, "loc": [0, 4, 0.006], "color": "#8b8274"},
+  {"type": "box", "name": "wall_far", "size": [16, 0.3, 9], "loc": [0, 38, 4.5], "color": "#3b3a38"},
+  {"type": "box", "name": "wall_left", "size": [0.3, 50, 9], "loc": [-7.6, 15, 4.5], "color": "#34332f"},
+  {"type": "box", "name": "wall_right", "size": [0.3, 50, 9], "loc": [7.6, 15, 4.5], "color": "#34332f"},
+  {"type": "box", "name": "wall_near", "size": [16, 0.3, 9], "loc": [0, -9, 4.5], "color": "#34332f"},
+  {"type": "box", "name": "roof", "size": [16, 50, 0.2], "loc": [0, 15, 9.0], "color": "#1f1e1c"},
+  {"type": "repeat", "name": "pillar_l", "n": 9, "step": [0, 5, 0], "of": {"type": "box", "size": [0.35, 0.35, 9], "loc": [-4.6, -6, 4.5], "color": "#4e3f33"}},
+  {"type": "repeat", "name": "pillar_r", "n": 9, "step": [0, 5, 0], "of": {"type": "box", "size": [0.35, 0.35, 9], "loc": [4.6, -6, 4.5], "color": "#4e3f33"}},
+  {"type": "repeat", "name": "girder", "n": 9, "step": [0, 5, 0], "of": {"type": "box", "size": [9.6, 0.3, 0.45], "loc": [0, -6, 6.6], "color": "#3a3029"}},
+  {"type": "repeat", "name": "rail_l", "n": 1, "step": [0, 0, 0], "of": {"type": "box", "size": [0.3, 50, 0.4], "loc": [-4.6, 15, 3.6], "color": "#3a3029"}},
+  {"type": "repeat", "name": "rail_r", "n": 1, "step": [0, 0, 0], "of": {"type": "box", "size": [0.3, 50, 0.4], "loc": [4.6, 15, 3.6], "color": "#3a3029"}},
+  {"type": "cyl", "name": "cable", "r": 0.012, "depth": 34, "loc": [0, 14, 5.2], "rot": [90, 0, 0], "color": "#111111"},
+  {"type": "repeat", "name": "bulb", "n": 9, "step": [0, 3.5, 0], "of": {"type": "sphere", "r": 0.07, "loc": [0, -2, 5.0], "color": "#ffdcae", "emit": 30}},
+  {"type": "point", "name": "pool_light", "loc": [0, 4, 4.6], "color": "#ffae63", "power": 2200, "radius": 0.1},
+  {"type": "point", "name": "pool_light2", "loc": [0, 7.5, 4.8], "color": "#ffae63", "power": 900, "radius": 0.1},
+  {"type": "point", "name": "far_light", "loc": [0, 16, 4.8], "color": "#ffae63", "power": 900, "radius": 0.1},
+  {"type": "point", "name": "far_light2", "loc": [0, 24, 4.8], "color": "#ffae63", "power": 700, "radius": 0.1}
+ ]
+}

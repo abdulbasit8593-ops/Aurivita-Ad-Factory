@@ -1,0 +1,28 @@
+{
+ "about": "Warehouse back room (still set_warehouse_backroom): bench along the back wall on the left, card table with cash in front of it, steel door on the right wall near the corner, one bare bulb on a cord over the table. Room x -3.6..1.7, y 0..4.0 (back wall), ceiling 3.6 m.",
+ "pieces": [
+  {"type": "box", "name": "floor", "size": [8, 9, 0.1], "loc": [-1.0, 0.5, -0.05], "color": "#4b4740"},
+  {"type": "box", "name": "wall_back", "size": [5.5, 0.2, 3.7], "loc": [-0.95, 4.1, 1.85], "color": "#6f685d"},
+  {"type": "box", "name": "wall_left", "size": [0.2, 6.5, 3.7], "loc": [-3.7, 0.85, 1.85], "color": "#655e54"},
+  {"type": "box", "name": "wall_right", "size": [0.2, 6.5, 3.7], "loc": [1.8, 0.85, 1.85], "color": "#6a6358"},
+  {"type": "box", "name": "door", "size": [0.06, 1.0, 2.1], "loc": [1.68, 3.0, 1.05], "color": "#575c60"},
+  {"type": "box", "name": "door_frame", "size": [0.05, 1.12, 0.06], "loc": [1.67, 3.0, 2.13], "color": "#3d4043"},
+  {"type": "box", "name": "ceiling", "size": [5.5, 6.5, 0.15], "loc": [-0.95, 0.85, 3.72], "color": "#2a2826"},
+  {"type": "repeat", "name": "beam", "n": 4, "step": [0, 1.4, 0], "of": {"type": "box", "size": [5.5, 0.14, 0.22], "loc": [-0.95, -0.6, 3.52], "color": "#2f2c29"}},
+  {"type": "box", "name": "pipe", "size": [0.09, 6.0, 0.09], "loc": [0.9, 0.9, 3.35], "color": "#3a3835"},
+  {"type": "box", "name": "bench_seat", "size": [2.2, 0.40, 0.06], "loc": [-2.05, 3.72, 0.45], "color": "#5b3d26"},
+  {"type": "box", "name": "bench_back", "size": [2.2, 0.05, 0.42], "loc": [-2.05, 3.94, 0.74], "color": "#55391f"},
+  {"type": "box", "name": "bench_leg_l", "size": [0.06, 0.36, 0.42], "loc": [-3.08, 3.72, 0.21], "color": "#4a3120"},
+  {"type": "box", "name": "bench_leg_r", "size": [0.06, 0.36, 0.42], "loc": [-1.02, 3.72, 0.21], "color": "#4a3120"},
+  {"type": "box", "name": "table_top", "size": [0.95, 0.65, 0.035], "loc": [-0.95, 3.0, 0.74], "color": "#a8987c"},
+  {"type": "box", "name": "table_leg_1", "size": [0.03, 0.03, 0.72], "loc": [-1.38, 2.72, 0.36], "color": "#3a3a3a"},
+  {"type": "box", "name": "table_leg_2", "size": [0.03, 0.03, 0.72], "loc": [-0.52, 2.72, 0.36], "color": "#3a3a3a"},
+  {"type": "box", "name": "table_leg_3", "size": [0.03, 0.03, 0.72], "loc": [-1.38, 3.28, 0.36], "color": "#3a3a3a"},
+  {"type": "box", "name": "table_leg_4", "size": [0.03, 0.03, 0.72], "loc": [-0.52, 3.28, 0.36], "color": "#3a3a3a"},
+  {"type": "box", "name": "cash", "size": [0.16, 0.08, 0.03], "loc": [-0.9, 3.02, 0.775], "rot": [0, 0, 12], "color": "#7e8a68"},
+  {"type": "box", "name": "cash2", "size": [0.16, 0.08, 0.02], "loc": [-1.06, 2.95, 0.77], "rot": [0, 0, -20], "color": "#8b9673"},
+  {"type": "cyl", "name": "bulb_cord", "r": 0.006, "depth": 1.15, "loc": [-1.15, 3.05, 3.1], "color": "#111111"},
+  {"type": "sphere", "name": "bulb", "r": 0.045, "loc": [-1.15, 3.05, 2.5], "color": "#ffd9a0", "emit": 40},
+  {"type": "point", "name": "bulb_light", "loc": [-1.15, 3.05, 2.42], "color": "#ffb268", "power": 260, "radius": 0.04}
+ ]
+}

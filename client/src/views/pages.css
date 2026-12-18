@@ -1,0 +1,89 @@
+/* Product, Library, Memory, Settings and Spend pages.
+   Only the tokens and patterns of styles.css; every class here starts with pg- so nothing else is touched. */
+
+.pg-plain { list-style: none; margin: 0; padding: 0; }
+.pg-narrow { max-width: 760px; }
+.pg-gap { margin-bottom: 26px; }
+.pg-more { margin-top: 14px; }
+.pg-needs { font-size: 13px; color: var(--text-2); }
+.pg-error { font-size: 13px; color: var(--danger); }
+.pg-sub { font-size: 15px; font-weight: 650; margin: 0 0 8px; }
+
+/* long text in a key/value list */
+.pg-kv-prose { font-size: 15px; gap: 12px 24px; }
+.pg-kv-prose dt { font-size: 14px; padding-top: 1px; }
+.pg-kv-prose dd { max-width: var(--measure); line-height: 1.55; }
+
+/* numbered and bulleted lists of rules */
+.pg-list { margin: 0; padding-left: 24px; display: grid; gap: 8px; max-width: var(--measure); font-size: 15px; line-height: 1.5; }
+.pg-list li { padding-left: 4px; }
+.pg-list li::marker { color: var(--text-3); font-variant-numeric: tabular-nums; }
+.pg-list-note { margin-bottom: 10px; }
+
+/* facts under an item: a label, then its value; no separators */
+.pg-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; font-size: 13px; }
+.pg-meta > div { display: flex; gap: 6px; }
+.pg-meta dt { color: var(--text-3); }
+.pg-meta dd { margin: 0; color: var(--text-2); }
+
+/* ---------------------------------------------------------------- settings */
+.row.pg-key { gap: 12px; max-width: 760px; }
+.pg-key-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.pg-key-title { font-size: 18px; font-weight: 650; }
+.pg-key-entry { display: flex; flex-wrap: wrap; gap: 10px; }
+.pg-key-entry .input { flex: 1 1 300px; width: auto; }
+.pg-result { display: grid; gap: 2px; font-size: 14px; }
+.pg-res { border: 0; margin: 0; padding: 0; min-width: 0; max-width: 880px; }
+.pg-res legend { padding: 0; margin-bottom: 10px; }
+.pg-res-opt { display: grid; grid-template-columns: 18px 64px 170px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 14px 4px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.pg-res-opt:first-of-type { border-top: 1px solid var(--line); }
+.pg-res-opt input { margin: 0; width: 16px; height: 16px; accent-color: var(--mustard); align-self: center; cursor: pointer; }
+.pg-res-name { font-weight: 650; }
+.pg-res-opt.is-on .pg-res-name { color: var(--mustard); }
+.pg-res-desc { color: var(--text-2); font-size: 14px; }
+.pg-res-help { margin-top: 10px; }
+
+/* ---------------------------------------------------------------- product */
+.row.pg-shot { grid-template-columns: 132px minmax(0, 1fr); }
+.pg-shot-img { display: block; width: 132px; aspect-ratio: 9 / 16; }
+.pg-shot-img img { width: 100%; height: 100%; object-fit: contain; }
+.pg-shot-fields { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 16px; align-items: start; max-width: 940px; }
+.pg-shot-fields .textarea { min-height: 72px; }
+.pg-sheet { display: block; max-width: 980px; }
+.pg-sheet img { width: 100%; height: auto; }
+
+/* ---------------------------------------------------------------- library */
+.row.pg-ref { grid-template-columns: 220px minmax(0, 1fr); }
+.pg-ref .player { max-width: 220px; position: relative; overflow: hidden; }
+.pg-fill { position: absolute; inset: 0; }
+.pg-missing { display: grid; place-items: center; padding: 14px; text-align: center; font-size: 13px; color: var(--text-3); border: 1px dashed var(--line-strong); border-radius: var(--r-media); }
+.pg-style { --gap: 18px; }
+.pg-style-name { font-stretch: 78%; font-weight: 750; font-size: 22px; }
+.row.pg-type { gap: 4px; padding: 12px 0; }
+.pg-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+/* ---------------------------------------------------------------- memory */
+.row.pg-rule { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; }
+.pg-rule-switch { padding-top: 3px; }
+.pg-rule-text { font-size: 15px; max-width: var(--measure); }
+.pg-rule.is-off .pg-rule-text { color: var(--text-3); }
+.pg-rule-actions { display: flex; gap: 6px; }
+.row.pg-obs { grid-template-columns: minmax(0, 1fr) auto; gap: 16px; }
+
+/* ---------------------------------------------------------------- tables (spend, an ad's structure) */
+.pg-table-wrap { overflow-x: auto; max-width: 1100px; }
+.pg-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pg-table th { text-align: left; font-weight: 600; font-size: 13px; color: var(--text-3); padding: 0 18px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.pg-table td { padding: 11px 18px 11px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.pg-table th:last-child, .pg-table td:last-child { padding-right: 0; }
+.pg-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pg-table tfoot td { font-weight: 650; border-bottom: 0; }
+
+@media (max-width: 860px) {
+  .row.pg-shot, .row.pg-ref, .pg-shot-fields, .pg-two { grid-template-columns: minmax(0, 1fr); }
+  .pg-ref .player { max-width: 260px; }
+  .pg-res-opt { grid-template-columns: 18px 64px minmax(0, 1fr); }
+  .pg-res-desc { grid-column: 2 / -1; }
+  .row.pg-rule { grid-template-columns: 40px minmax(0, 1fr); }
+  .pg-rule-actions { grid-column: 2; }
+}
